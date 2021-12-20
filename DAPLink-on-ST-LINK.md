@@ -1,6 +1,8 @@
-This firmware runs at 72 MHz so requires the STM32F103 based ST-LINK (clone). Some clones use cheaper STM32F101 MCU which may run unstable because of the 36 MHz maximum supported clock.
+This document describes how to build, flash and use the DAPLink interface firmware on ST-LINK/V2(-1) and clones.
 
-#### Building for ST-LINK/V2 (clone) on Linux
+The firmware runs at 72 MHz. Some ST-LINK clones use cheaper STM32F101 MCU which may run unstable because of the 36 MHz maximum supported clock.
+
+#### Building
 
 ```
 cd DAPLink
