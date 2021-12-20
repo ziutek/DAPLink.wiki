@@ -16,9 +16,9 @@ The compiled firmware is in `projectfiles/make_gcc_arm/stlinkclone_if/build/stli
 
 This firmware runs at 72 MHz so requires the STM32F103 based ST-LINK (clone). Some clones use cheaper STM32F101 MCU which may run unstable because of the 36 MHz maximum supported clock.
 
-This step doesn't remove the ST bootloader so you can revert to ST-LINK firmware at any time.
+This step doesn't remove the ST bootloader so you can revert to ST-LINK firmware at any time using the official ST-LINK upgrade tool.
 
-You need [stlink-tool](https://github.com/UweBonnes/stlink-tool) to talk with ST bootloader using the official ST-LINK upgrade tool.
+You need [stlink-tool](https://github.com/UweBonnes/stlink-tool) to talk with ST bootloader.
 
 ``
 stlink-tool projectfiles/make_gcc_arm/stlinkclone_if/build/stlinkclone_if.bin
