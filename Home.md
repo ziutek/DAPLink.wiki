@@ -34,4 +34,4 @@ To automate this add something like this to your udev config:
 SUBSYSTEM=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="3748", ACTION=="add", RUN+="/usr/local/bin/stlink-tool"
 ```
 
-The above line runs `/usr/local/bin/stlink-tool` automatically after detecting new ST-LINK/V2 on USB (0483:3748). Change the path to stlink-tool if differet than `/usr/local/bin/stlink-tool`.
+The above line runs `/usr/local/bin/stlink-tool` automatically after detecting new ST-LINK/V2 on USB (0483:3748). Change the path to stlink-tool if different than `/usr/local/bin/stlink-tool`.
