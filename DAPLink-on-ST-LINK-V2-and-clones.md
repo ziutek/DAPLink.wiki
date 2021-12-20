@@ -1,3 +1,5 @@
+This firmware runs at 72 MHz so requires the STM32F103 based ST-LINK (clone). Some clones use cheaper STM32F101 MCU which may run unstable because of the 36 MHz maximum supported clock.
+
 #### Building for ST-LINK/V2 (clone) on Linux
 
 ```
@@ -13,8 +15,6 @@ tools/progen_compile.py stlinkclone_if
 The compiled firmware is in `projectfiles/make_gcc_arm/stlinkclone_if/build/stlinkclone_if.bin`.
 
 ### Flashing
-
-This firmware runs at 72 MHz so requires the STM32F103 based ST-LINK (clone). Some clones use cheaper STM32F101 MCU which may run unstable because of the 36 MHz maximum supported clock.
 
 This step doesn't remove the ST bootloader so you can revert to ST-LINK firmware at any time using the official ST-LINK upgrade tool.
 
