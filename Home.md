@@ -1,0 +1,35 @@
+#### Building for ST-LINK/V2 (clone) on Linux
+
+```
+cd DAPLink
+git checkout develop
+pip install virtualenv
+virtualenv venv
+source venv/bin/activate
+pip install -r requirements.txt
+tools/progen_compile.py stlinkclone_if
+```
+
+The compiled firmware is in `projectfiles/make_gcc_arm/stlinkclone_if/build/stlinkclone_if.bin`.
+
+### Flashing
+
+This steps doesn't remove the ST bootloader so you can revert to ST-LINK firmware at any time.
+
+You need [stlink-tool](https://github.com/UweBonnes/stlink-tool) to talk with ST bootloader.
+
+``
+stlink-tool projectfiles/make_gcc_arm/stlinkclone_if/build/stlinkclone_if.bin
+``
+
+### Using
+
+If you replug ST-LINK/V2 it always boots to ST bootloader. Call `stlink-tool` without arguments to switch to DAPLink.
+
+To automate this add something like this to your udev config:
+
+```
+SUBSYSTEM=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="3748", ACTION=="add", RUN+="/usr/local/bin/stlink-tool"
+```
+
+The above line runs `/usr/local/bin/stlink-tool` automatically after detecting new ST-LINK/V2 on USB (0483:3748). Change the path to stlink-tool if differet than /usr/local/bin/stlink-tool.
